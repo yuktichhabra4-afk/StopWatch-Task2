@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modern Stopwatch</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="background-decoration"></div>
+    
+    <div class="container">
+        <div class="header">
+            <h1>STOPWATCH</h1>
+            <p class="subtitle">Track your time with precision</p>
+        </div>
+
+        <div class="display-section">
+            <div class="time-display">
+                <span class="time-unit">
+                    <span id="minutes" class="time-digit">00</span>
+                    <span class="time-label">Min</span>
+                </span>
+                <span class="time-separator">:</span>
+                <span class="time-unit">
+                    <span id="seconds" class="time-digit">00</span>
+                    <span class="time-label">Sec</span>
+                </span>
+                <span class="time-separator">:</span>
+                <span class="time-unit milliseconds-unit">
+                    <span id="milliseconds" class="time-digit">00</span>
+                    <span class="time-label">MS</span>
+                </span>
+            </div>
+            <div class="status" id="status">READY</div>
+        </div>
+
+        <div class="controls">
+            <button class="btn btn-start" id="startBtn" onclick="startStopwatch()">
+                <span class="btn-icon">▶</span> Start
+            </button>
+            <button class="btn btn-pause" id="pauseBtn" onclick="pauseStopwatch()" disabled>
+                <span class="btn-icon">⏸</span> Pause
+            </button>
+            <button class="btn btn-reset" id="resetBtn" onclick="resetStopwatch()">
+                <span class="btn-icon">↻</span> Reset
+            </button>
+            <button class="btn btn-lap" id="lapBtn" onclick="recordLap()" disabled>
+                <span class="btn-icon">📍</span> Lap
+            </button>
+        </div>
+
+        <div class="mode-toggle">
+            <button class="mode-btn active" id="stopwatchModeBtn" onclick="setMode('stopwatch')">Stopwatch</button>
+            <button class="mode-btn" id="countdownModeBtn" onclick="setMode('countdown')">Countdown</button>
+        </div>
+
+        <div class="countdown-input" id="countdownInput">
+            <div class="input-group">
+                <input type="number" id="minutesInput" placeholder="0" min="0">
+                <label>Minutes</label>
+            </div>
+            <div class="input-group">
+                <input type="number" id="secondsInput" placeholder="0" min="0" max="59">
+                <label>Seconds</label>
+            </div>
+        </div>
+
+        <div class="laps-section">
+            <div class="laps-header">
+                <h2 class="laps-title">LAP TIMES</h2>
+                <span class="lap-count" id="lapCount" style="display: none;">0</span>
+            </div>
+            <div id="lapsContainer" class="empty-message">No laps recorded yet</div>
+            <div id="stats" class="stats" style="display: none;">
+                <div class="stat-card">
+                    <div class="stat-icon">🏃</div>
+                    <div class="stat-label">Fastest</div>
+                    <div class="stat-value" id="fastestLap">--:--</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">🐢</div>
+                    <div class="stat-label">Slowest</div>
+                    <div class="stat-value" id="slowestLap">--:--</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">📊</div>
+                    <div class="stat-label">Average</div>
+                    <div class="stat-value" id="averageLap">--:--</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

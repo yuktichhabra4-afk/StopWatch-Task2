@@ -1,0 +1,30 @@
+{
+  "name": "interactive-stopwatch",
+  "version": "1.0.0",
+  "description": "A user-friendly interactive stopwatch web application with start, pause, reset, and lap tracking features",
+  "main": "index.html",
+  "scripts": {
+    "start": "open index.html",
+    "dev": "python -m http.server 8000",
+    "build": "echo 'No build process required for this static site'"
+  },
+  "keywords": [
+    "stopwatch",
+    "timer",
+    "lap-tracking",
+    "web-app",
+    "javascript"
+  ],
+  "author": "Yukti",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/yourusername/interactive-stopwatch.git"
+  },
+  "bugs": {
+    "url": "https://github.com/yourusername/interactive-stopwatch/issues"
+  },
+  "homepage": "https://github.com/yourusername/interactive-stopwatch#readme",
+  "devDependencies": {},
+  "dependencies": {}
+}
